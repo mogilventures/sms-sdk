@@ -19,9 +19,20 @@ This package is intentionally narrow:
 
 ## Install
 
+`@mogilventures/sms-sdk` is not published to npm yet, so `npm install @mogilventures/sms-sdk` fails with a 404. Build it from source and install the packed tarball instead:
+
 ```bash
-npm install @mogilventures/sms-sdk
+git clone https://github.com/mogilventures/sms-sdk.git
+cd sms-sdk
+npm ci
+npm run build
+npm pack   # writes mogilventures-sms-sdk-0.1.0.tgz
+
+# then, in your project:
+npm install /path/to/sms-sdk/mogilventures-sms-sdk-0.1.0.tgz
 ```
+
+The import paths below stay the same. Installing straight from GitHub (`npm install github:mogilventures/sms-sdk`) doesn't work yet, because the compiled `dist/` folder isn't committed and nothing builds it during that install. Publishing to npm is tracked in [docs/ROADMAP.md](docs/ROADMAP.md#package-publish-workflow).
 
 ## Quickstart
 
