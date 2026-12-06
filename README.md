@@ -19,7 +19,7 @@ This package is intentionally narrow:
 
 ## Install
 
-`@mogilventures/sms-sdk` is not published to npm yet, so `npm install @mogilventures/sms-sdk` fails with a 404. Build it from source (Node 18 or newer; CI uses Node 22) and install the packed tarball instead:
+`@mogilventures/sms-sdk` is not published to npm yet, so `npm install @mogilventures/sms-sdk` fails with a 404. Build it from source (CI builds with Node 22) and install the packed tarball instead:
 
 ```bash
 git clone https://github.com/mogilventures/sms-sdk.git
