@@ -1,7 +1,6 @@
 import { SmsSdkError } from "./errors.js";
 import type { SmsMessage } from "./types.js";
 
-/** E.164: leading +, first digit 1-9, total 7-15 digits. */
 const E164 = /^\+[1-9]\d{6,14}$/;
 
 export function isE164(value: string | undefined | null): value is string {

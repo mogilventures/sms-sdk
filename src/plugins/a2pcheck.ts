@@ -46,7 +46,6 @@ export interface A2PCheckOptions {
   warnBodyLength?: number;
 }
 
-// Common public URL shorteners that carriers frequently filter for A2P traffic.
 const DEFAULT_SHORTENERS = [
   "bit.ly",
   "tinyurl.com",
@@ -93,7 +92,6 @@ export function a2pcheckReadiness(options: A2PCheckOptions = {}) {
     const add = (severity: A2PSeverity, code: string, msg: string) =>
       findings.push({ code, severity, message: msg });
 
-    // Hard input sanity — these block regardless of config.
     if (!isE164(message.to)) {
       add("block", "invalid_recipient", `"to" is not an E.164 number: ${JSON.stringify(message.to)}`);
     }
@@ -102,7 +100,6 @@ export function a2pcheckReadiness(options: A2PCheckOptions = {}) {
       add("block", "empty_body", "Message body is empty.");
     }
 
-    // Campaign / 10DLC registration.
     if (!message.campaign?.id) {
       add(
         options.requireCampaignId ? "block" : "warn",
@@ -114,7 +111,6 @@ export function a2pcheckReadiness(options: A2PCheckOptions = {}) {
       add("info", "missing_brand", "Campaign id present but no brand recorded for audit trail.");
     }
 
-    // Consent / opt-in proof.
     if (!message.consent?.granted) {
       add(
         options.requireConsent ? "block" : "warn",
@@ -125,7 +121,6 @@ export function a2pcheckReadiness(options: A2PCheckOptions = {}) {
       add("info", "consent_no_source", "Consent granted but no capture source recorded.");
     }
 
-    // STOP/HELP opt-out language (only when the caller asks us to enforce it).
     if (options.requireOptOutLanguage && body) {
       if (!STOP_RE.test(body)) {
         add("warn", "missing_stop_language", 'Body does not mention "STOP"; opt-out instructions are often required.');
@@ -135,7 +130,6 @@ export function a2pcheckReadiness(options: A2PCheckOptions = {}) {
       }
     }
 
-    // URL / link policy hints.
     const urls = body ? findUrls(body) : [];
     if (urls.length && flagShorteners) {
       const flagged = [...new Set(urls.map(hostOf).filter((h) => shorteners.has(h)))];
@@ -148,7 +142,6 @@ export function a2pcheckReadiness(options: A2PCheckOptions = {}) {
       }
     }
 
-    // Sender metadata completeness.
     if (!sender && !message.from && !message.sender) {
       add("warn", "missing_sender", "No sender resolved or specified; sender identity affects deliverability.");
     }
@@ -156,7 +149,6 @@ export function a2pcheckReadiness(options: A2PCheckOptions = {}) {
       add("info", "sender_no_provider", `Owned sender "${sender.id}" has no provider binding.`);
     }
 
-    // Length / segmentation.
     if (body.length > warnBodyLength) {
       add("info", "long_body", `Body is ${body.length} chars; long messages cost more segments and filter harder.`);
     }
@@ -165,11 +157,6 @@ export function a2pcheckReadiness(options: A2PCheckOptions = {}) {
     return { findings, ok: !blocked, blocked };
   }
 
-  /**
-   * Throw {@link SmsComplianceError} if the message is not ready (has a block
-   * finding). Returns the report otherwise. Wire this into a send pipeline as a
-   * pre-send guard.
-   */
   function assertReady(message: SmsMessage, sender?: OwnedSender): A2PReadinessReport {
     const report = checkMessage(message, sender);
     if (report.blocked) {

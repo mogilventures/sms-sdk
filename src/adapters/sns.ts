@@ -25,8 +25,6 @@ export interface SnsAdapterOptions {
   fetch?: FetchLike;
 }
 
-// SNS Publish does not own phone numbers like other vendors; the "from" maps to
-// an origination number message attribute when it is an E.164 number.
 const CAPS: Capabilities = {
   sms: true,
   mms: false,
@@ -101,7 +99,6 @@ export class SnsAdapter implements SmsAdapter {
     return {
       provider: "sns",
       messageId,
-      // Publish is fire-and-forget; no synchronous delivery status.
       status: "accepted",
       from: req.from,
       to: req.to,
@@ -145,8 +142,6 @@ export class SnsAdapter implements SmsAdapter {
   }
 
   parseInboundWebhook(input: InboundWebhookInput): InboundSmsEvent {
-    // SNS does not deliver inbound SMS the way carriers/aggregators do; this is
-    // a best-effort normalization for SNS notifications wrapping an inbound MO.
     const p = extractPayload(input);
     const inner = ((): Record<string, unknown> => {
       if (typeof p.Message === "string") {

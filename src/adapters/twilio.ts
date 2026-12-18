@@ -32,7 +32,6 @@ const CAPS: Capabilities = {
   a2pMetadata: true,
 };
 
-// https://www.twilio.com/docs/api/errors
 function mapTwilioCode(httpStatus: number, twilioCode?: number): SmsErrorCode {
   switch (twilioCode) {
     case 21211:

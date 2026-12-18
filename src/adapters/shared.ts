@@ -1,10 +1,5 @@
 import type { InboundWebhookInput } from "../types.js";
 
-/**
- * Extract a flat key/value payload from an inbound webhook wrapper.
- * Handles: already-parsed `body` objects, form-encoded `rawBody`, and JSON
- * `rawBody`. Falls back to an empty object.
- */
 export function extractPayload(input: InboundWebhookInput): Record<string, unknown> {
   if (input.body && typeof input.body === "object") return input.body as Record<string, unknown>;
   if (typeof input.rawBody === "string" && input.rawBody.length) {
@@ -13,7 +8,6 @@ export function extractPayload(input: InboundWebhookInput): Record<string, unkno
       try {
         return JSON.parse(trimmed) as Record<string, unknown>;
       } catch {
-        /* fall through to form parsing */
       }
     }
     const params = new URLSearchParams(input.rawBody);

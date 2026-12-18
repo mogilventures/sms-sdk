@@ -27,7 +27,7 @@ describe("safe fallback behavior", () => {
       adapters: [twilio, telnyx],
       senderRegistry: registry,
       retry: { attempts: 1, sleep: noSleep },
-      fallback: { senders: ["b"] }, // present but allowSenderFallback defaults false
+      fallback: { senders: ["b"] },
     });
     await expect(client.send({ to: "+15555559999", body: "hi", from: "a" })).rejects.toThrowError(/down/);
     expect(telnyx.sent).toHaveLength(0);
@@ -50,7 +50,7 @@ describe("safe fallback behavior", () => {
       { allowSenderFallback: true, fallbackSenders: ["b"] },
     );
     expect(r.provider).toBe("telnyx");
-    expect(r.from).toBe("+15555550200"); // different number, as expected for cross-provider fallback
+    expect(r.from).toBe("+15555550200");
   });
 
   it("never falls back to the same sender (same number)", async () => {

@@ -20,7 +20,6 @@ const noopFetch = async () => {
   throw new SmsSdkError("network disabled in CLI", "transient_provider_error");
 };
 
-/** Provider -> required env vars for `doctor` and credential checks. */
 const PROVIDER_ENV: Record<string, string[]> = {
   twilio: ["TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN"],
   telnyx: ["TELNYX_API_KEY"],
@@ -28,7 +27,6 @@ const PROVIDER_ENV: Record<string, string[]> = {
   sns: ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_REGION"],
 };
 
-/** Build an adapter with placeholder creds for capability/parse-only use. */
 function inertAdapter(provider: string): SmsAdapter {
   switch (provider) {
     case "memory":
