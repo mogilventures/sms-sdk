@@ -160,7 +160,6 @@ export class SmsClient {
     const allowFallback = options.allowSenderFallback ?? this.fallback.allowSenderFallback ?? false;
     const fallbackSelectors = options.fallbackSenders ?? this.fallback.senders ?? [];
 
-    // Primary attempt (with same-provider transient retries inside).
     try {
       return await this.sendVia(primary, message, options, warnings);
     } catch (primaryErr) {
@@ -169,7 +168,7 @@ export class SmsClient {
       let lastErr: unknown = primaryErr;
       for (const sel of fallbackSelectors) {
         const fb = this.registry.resolve(sel);
-        if (fb.id === primary.id) continue; // never "fall back" to the same number
+        if (fb.id === primary.id) continue;
         try {
           return await this.sendVia(fb, message, options, warnings);
         } catch (err) {

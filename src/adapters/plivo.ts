@@ -75,7 +75,6 @@ export class PlivoAdapter implements SmsAdapter {
     return {
       provider: "plivo",
       messageId: Array.isArray(uuids) ? str(uuids[0]) : str(json.message_uuid),
-      // Plivo returns 202 Accepted; delivery status arrives via callback.
       status: "queued",
       from: req.from,
       to: req.to,

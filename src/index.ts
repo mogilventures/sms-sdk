@@ -16,5 +16,4 @@ export {
 export { validateMessage, type ComplianceConfig, type ValidationResult } from "./validate.js";
 export { isE164, estimateSegments, redactPhone, redactMessage, withRetry, type RetryConfig } from "./util.js";
 
-// Convenience re-export of the in-memory adapter for tests and dry-runs.
 export { createMemoryAdapter, MemoryAdapter, type MemoryAdapterOptions } from "./adapters/memory.js";

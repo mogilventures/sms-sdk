@@ -107,7 +107,6 @@ export class TelnyxAdapter implements SmsAdapter {
 
   parseInboundWebhook(input: InboundWebhookInput): InboundSmsEvent {
     const p = extractPayload(input);
-    // Telnyx wraps events: { data: { event_type, payload: {...} } }
     const data = (p.data ?? p) as Record<string, unknown>;
     const payload = (data.payload ?? data) as Record<string, unknown>;
     const from = payload.from as Record<string, unknown> | string | undefined;
@@ -129,7 +128,6 @@ export class TelnyxAdapter implements SmsAdapter {
 }
 
 function mapTelnyxCode(httpStatus: number, telnyxCode?: number): SmsErrorCode {
-  // 40300+ family is auth; 40005 invalid number; 10002 rate limit.
   if (telnyxCode === 10002) return "rate_limited";
   if (telnyxCode === 40005 || telnyxCode === 40300) return "invalid_number";
   return classifyHttpStatus(httpStatus);
